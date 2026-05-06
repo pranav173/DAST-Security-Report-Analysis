@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Testing DAST Analyzer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Testing<span class="highlight">DAST</span></h1>
+            <p>Upload your security report for AI-powered vulnerability analysis</p>
+        </header>
+
+        <section class="upload-section">
+            <form action="/analyse" method="POST" enctype="multipart/form-data">
+                <div class="file-input-wrapper">
+                    <input type="file" name="file" id="file" required>
+                    <label for="file" class="btn-secondary">Choose PDF</label>
+                </div>
+                <button type="submit" class="btn-primary">Start Analysis</button>
+            </form>
+        </section>
+
+        {% if data %}
+        <section class="results-section">
+            <h2>Vulnerability Report</h2>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Vulnerability</th>
+                            <th>Severity</th>
+                            <th>Description</th>
+                            <th>Remediation</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in data %}
+                        <tr>
+                            <td class="bold">{{ item.name }}</td>
+                            <td>
+                                <span class="badge severity-{{ item.severity | lower }}">
+                                    {{ item.severity }}
+                                </span>
+                            </td>
+                            <td>{{ item.desc }}</td>
+                            <td class="fix-text">{{ item.fix }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+        {% endif %}
+    </div>
+</body>
+</html>
